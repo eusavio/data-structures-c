@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 465" role="img" aria-labelledby="title desc">
+<title id="title">Insertion time for increasing keys</title>
+<desc id="desc">BST, AVL and red-black tree at 100, 1,000 and 5,000 keys. The vertical axis is logarithmic.</desc>
+<rect width="780" height="465" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif" fill="#172334" font-size="14">
+<text x="52" y="41" font-size="22" font-weight="700">Insertion time for increasing keys</text>
+<text x="52" y="66" fill="#425570">Median ns per attempt (log scale)</text>
+<path d="M110 360.00H742" stroke="#dce3ec"/>
+<text x="98" y="365.00" text-anchor="end">10</text>
+<path d="M110 270.00H742" stroke="#dce3ec"/>
+<text x="98" y="275.00" text-anchor="end">100</text>
+<path d="M110 180.00H742" stroke="#dce3ec"/>
+<text x="98" y="185.00" text-anchor="end">1,000</text>
+<path d="M110 90.00H742" stroke="#dce3ec"/>
+<text x="98" y="95.00" text-anchor="end">10,000</text>
+<path d="M110 90V360H742" fill="none" stroke="#64748b"/>
+<text x="148.00" y="384" text-anchor="middle">100</text>
+<text x="426.00" y="384" text-anchor="middle">1,000</text>
+<text x="704.00" y="384" text-anchor="middle">5,000</text>
+<text x="426" y="406" text-anchor="middle">Keys inserted</text>
+<polyline points="148.00,245.96 426.00,156.45 704.00,93.91" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+<circle cx="148.00" cy="245.96" r="4" fill="#1d4ed8"><title>BST, 100 keys: 184.980</title></circle>
+<circle cx="426.00" cy="156.45" r="4" fill="#1d4ed8"><title>BST, 1,000 keys: 1,826.645</title></circle>
+<circle cx="704.00" cy="93.91" r="4" fill="#1d4ed8"><title>BST, 5,000 keys: 9,048.757</title></circle>
+<path d="M225 436h28" stroke="#1d4ed8" stroke-width="3"/>
+<text x="261" y="441">BST</text>
+<polyline points="148.00,283.39 426.00,278.00 704.00,264.14" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="148.00" cy="283.39" r="4" fill="#b45309"><title>AVL, 100 keys: 70.990</title></circle>
+<circle cx="426.00" cy="278.00" r="4" fill="#b45309"><title>AVL, 1,000 keys: 81.489</title></circle>
+<circle cx="704.00" cy="264.14" r="4" fill="#b45309"><title>AVL, 5,000 keys: 116.184</title></circle>
+<path d="M348 436h28" stroke="#b45309" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="384" y="441">AVL</text>
+<polyline points="148.00,289.97 426.00,272.72 704.00,259.12" fill="none" stroke="#087b64" stroke-width="3" stroke-dasharray="2 4"/>
+<circle cx="148.00" cy="289.97" r="4" fill="#087b64"><title>Red-black, 100 keys: 59.990</title></circle>
+<circle cx="426.00" cy="272.72" r="4" fill="#087b64"><title>Red-black, 1,000 keys: 93.287</title></circle>
+<circle cx="704.00" cy="259.12" r="4" fill="#087b64"><title>Red-black, 5,000 keys: 132.082</title></circle>
+<path d="M471 436h28" stroke="#087b64" stroke-width="3" stroke-dasharray="2 4"/>
+<text x="507" y="441">Red-black</text>
+</g>
+</svg>
