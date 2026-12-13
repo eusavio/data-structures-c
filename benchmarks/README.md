@@ -1,5 +1,7 @@
 # Experimentos comparativos de árvores
 
+[English](README.en.md)
+
 ## Reprodução
 
 Na raiz do projeto, com GCC, GNU Make, Python 3.10 ou superior e Valgrind no
@@ -29,7 +31,7 @@ nova execução. A verificação reduzida e os alvos de memória preservam os CS
 
 Os resultados oficiais foram obtidos em Ubuntu 24.04.5 LTS no WSL 2
 (kernel 6.18.58.1, x86-64, Intel Core i7-2600), com GCC 13.3.0 e GNU Make 4.3
-extraídos temporariamente dos pacotes Ubuntu. O benchmark usou
+dos pacotes Ubuntu. O benchmark usou
 `-std=c11 -Wall -Wextra -Wpedantic -Werror -O2` e
 `clock_gettime(CLOCK_MONOTONIC)`. A validação de memória em depuração usou
 Valgrind 3.22.0. O benchmark informa a resolução nominal do relógio ao iniciar.
