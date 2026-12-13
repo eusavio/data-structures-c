@@ -1,32 +1,34 @@
-# Data Structures in C
+# Estruturas de Dados em C
 
-Data Structures in C is an educational portfolio project by **Sávio Moreira**. It grew out of individual coursework for **Data Structures** and **Advanced Data Structures** in the Computer Science program at the **Federal University of Ceará (UFC)**. The later modernization separated the tree algorithms from their demonstrations, introduced consistent public APIs, and added automated tests and reproducible experiments.
+Português (Brasil) | [English](README.en.md)
 
-## Implementations
+Estruturas de Dados em C é um projeto educacional do portfólio de **Sávio Moreira**. Surgiu de trabalhos individuais das disciplinas de **Estruturas de Dados** e **Estruturas de Dados Avançadas** do curso de Ciência da Computação da **Universidade Federal do Ceará (UFC)**. A modernização posterior separou os algoritmos das árvores de suas demonstrações, introduziu APIs públicas consistentes e acrescentou testes automatizados e experimentos reproduzíveis.
 
-| Structure | Characteristics |
+## Implementações
+
+| Estrutura | Características |
 |---|---|
-| Binary search tree (BST) | Unbalanced tree with ordered lookup and successor-based removal. |
-| AVL tree | Stores subtree heights and uses single or double rotations to maintain balance. |
-| Red-black tree | Uses a per-tree black sentinel, rotations, and recoloring. |
+| Árvore binária de busca (BST) | Árvore sem balanceamento, com busca ordenada e remoção pelo sucessor. |
+| Árvore AVL | Armazena as alturas das subárvores e usa rotações simples ou duplas para manter o balanceamento. |
+| Árvore rubro-negra | Usa um nó sentinela preto por árvore, rotações e recoloração. |
 
-Each API manages independent opaque trees of unique integer keys. It provides creation, destruction, insertion with distinct success, duplicate, and allocation-failure results, lookup, removal, in-order traversal with a callback, and structural height. AVL and red-black also provide invariant validators. Height counts nodes on the longest root-to-leaf path, so an empty tree has height zero and a leaf has height one. Red-black structural height excludes the sentinel and differs from the black height used in validation.
+Cada API gerencia árvores independentes e opacas de chaves inteiras únicas. Oferece criação, destruição, inserção com resultados distintos para sucesso, duplicidade e falha de alocação, busca, remoção, percurso em ordem com uma função de callback e consulta à altura estrutural. As árvores AVL e rubro-negras também oferecem validadores de invariantes. A altura é o número de nós no caminho mais longo da raiz até uma folha. Assim, uma árvore vazia tem altura zero e uma folha tem altura um. A altura estrutural da árvore rubro-negra exclui o nó sentinela e difere da altura negra usada na validação.
 
-## Layout
+## Estrutura do projeto
 
 ```text
-include/              Public C headers
-src/                  Tree implementations
-tests/                Operation, invariant, and height tests
-examples/             One demonstration per tree
-benchmarks/           Benchmark, analysis scripts, and methodology
-benchmarks/results/   Official raw and aggregated CSV files
-benchmarks/figures/   SVG figures generated from the aggregate
+include/              Cabeçalhos públicos em C
+src/                  Implementações das árvores
+tests/                Testes de operações, invariantes e altura
+examples/             Uma demonstração por árvore
+benchmarks/           Benchmark, scripts de análise e metodologia
+benchmarks/results/   Arquivos CSV oficiais com dados brutos e agregados
+benchmarks/figures/   Figuras SVG geradas a partir dos dados agregados
 ```
 
-## Build and run
+## Compilação e execução
 
-The project uses C11 and GNU Make. Use a C11 compiler such as GCC. Python 3.10 or later is needed for benchmark verification, aggregation, and figures. The memory checks require a compatible GCC sanitizer runtime and Valgrind on Linux.
+O projeto usa C11 e GNU Make. Use um compilador compatível com C11, como o GCC. A verificação e a agregação dos resultados dos benchmarks e a geração das figuras exigem Python 3.10 ou posterior. As verificações de memória exigem um ambiente de execução compatível com os sanitizadores do GCC e o Valgrind no Linux.
 
 ```sh
 make all
@@ -37,11 +39,11 @@ make memcheck
 make clean
 ```
 
-`make sanitize` runs AddressSanitizer, UndefinedBehaviorSanitizer, and LeakSanitizer separately. `make memcheck` uses non-sanitized debug builds. On Windows with MinGW, use `mingw32-make` for the normal build, tests, and demos. The sanitizer and Valgrind results below are from Ubuntu.
+`make sanitize` executa AddressSanitizer, UndefinedBehaviorSanitizer e LeakSanitizer separadamente. `make memcheck` usa compilações de depuração sem sanitizadores. No Windows com MinGW, use `mingw32-make` para a compilação normal, os testes e as demonstrações. Os resultados dos sanitizadores e do Valgrind apresentados a seguir foram obtidos no Ubuntu.
 
-### Example
+### Exemplo
 
-Save as `example.c` and compile from the project root with `cc -std=c11 -Wall -Wextra -Wpedantic -Iinclude example.c src/avl.c -o example`.
+Salve como `example.c` e compile a partir da raiz do projeto com `cc -std=c11 -Wall -Wextra -Wpedantic -Iinclude example.c src/avl.c -o example`.
 
 ```c
 #include "avl.h"
@@ -66,51 +68,53 @@ int main(void)
 }
 ```
 
-## Complexity
+## Complexidade
 
-Here `n` is the number of nodes and `h` is structural height. The table gives worst-case bounds for these implementations.
+Nesta seção, `n` é o número de nós e `h` é a altura estrutural. A tabela apresenta os limites de pior caso dessas implementações.
 
-| Operation | BST | AVL | Red-black |
+| Operação | BST | AVL | Rubro-negra |
 |---|---|---|---|
-| Lookup, one insertion, or one removal | O(h), up to O(n) | O(log n) | O(log n) |
-| Build by inserting n distinct keys | O(n²) | O(n log n) | O(n log n) |
-| In-order traversal | O(n) time, O(h) stack | O(n) time, O(log n) stack | O(n) time, O(log n) stack |
-| Query structural height | O(n) time, O(h) auxiliary memory | O(1) time and space | O(n) time, O(log n) stack |
-| Destroy the tree | O(n) time, O(1) auxiliary space | O(n) time, O(log n) stack | O(n) time, O(log n) stack |
+| Busca, uma inserção ou uma remoção | O(h), até O(n) | O(log n) | O(log n) |
+| Construção pela inserção de n chaves distintas | O(n²) | O(n log n) | O(n log n) |
+| Percurso em ordem | Tempo O(n), espaço de pilha O(h) | Tempo O(n), espaço de pilha O(log n) | Tempo O(n), espaço de pilha O(log n) |
+| Consulta à altura estrutural | Tempo O(n), memória auxiliar O(h) | Tempo e espaço O(1) | Tempo O(n), espaço de pilha O(log n) |
+| Destruição da árvore | Tempo O(n), espaço auxiliar O(1) | Tempo O(n), espaço de pilha O(log n) | Tempo O(n), espaço de pilha O(log n) |
 
-The BST height query uses an explicit stack for deferred branches and reports allocation failure. Its unbalanced shape makes insertion order significant. The AVL and red-black validators run in O(n) time with O(log n) stack space on valid trees.
+A consulta à altura da BST usa uma pilha explícita para guardar os ramos a visitar e informa falhas de alocação. Como a árvore não é balanceada, a ordem das inserções afeta sua estrutura. Em árvores válidas, os validadores das árvores AVL e rubro-negras executam em tempo O(n) e usam espaço de pilha O(log n).
 
-## Tests and memory checks
+## Testes e verificações de memória
 
-The 36 automated tests cover empty trees, duplicate keys, removal cases, independent instances, structural heights, and deterministic workloads checked against reference models. The AVL and red-black suites also exercise rotations, invariant checks, and allocation failures. All 36 passed a strict C11 build with `-Wall -Wextra -Wpedantic -Werror` and separate ASan, UBSan, LeakSanitizer, and Valgrind runs on Ubuntu. The reduced benchmark also completed under Valgrind.
+Os 36 testes automatizados abrangem árvores vazias, chaves duplicadas, casos de remoção, instâncias independentes, alturas estruturais e cargas de trabalho determinísticas verificadas com modelos de referência. As suítes para árvores AVL e rubro-negras também exercitam rotações, verificações de invariantes e falhas de alocação. Todos os 36 testes passaram em uma compilação C11 estrita com `-Wall -Wextra -Wpedantic -Werror` e em execuções separadas com ASan, UBSan, LeakSanitizer e Valgrind no Ubuntu. O benchmark reduzido também foi concluído sob o Valgrind.
 
-## Experiments
+## Experimentos
 
-The official campaign used an optimized `-O2` build on Ubuntu 24.04.5 LTS via WSL 2 with GCC 13.3.0 and an Intel Core i7-2600. The benchmark pre-generates identical workloads for each tree, rotates execution order, and checks every operation against a reference model. It measures whole batches with a monotonic clock. Input generation, setup, invariant checks, height queries, and cleanup are outside the timed interval.
+A campanha oficial usou uma compilação otimizada com `-O2` no Ubuntu 24.04.5 LTS via WSL 2, com GCC 13.3.0 e um Intel Core i7-2600. O benchmark gera previamente cargas de trabalho idênticas para cada árvore, alterna a ordem de execução e confere cada operação com um modelo de referência. A duração de cada lote completo é medida com um relógio monotônico. A geração das entradas, a preparação, as verificações de invariantes, as consultas de altura e a limpeza ficam fora do intervalo cronometrado.
 
-The campaign covers seven scenarios at 100, 1,000, and 5,000 keys, with five fixed-seed repetitions per combination. It produced 315 validated records in 63 groups, totaling 2,271,000 operation attempts. See the [methodology](benchmarks/README.md), [raw records](benchmarks/results/raw.csv), and [aggregated results](benchmarks/results/summary.csv).
+A campanha abrange sete cenários com 100, 1.000 e 5.000 chaves, com cinco repetições com sementes fixas por combinação. Foram produzidos 315 registros validados em 63 grupos, totalizando 2.271.000 tentativas de operação. Consulte a [metodologia](benchmarks/README.md), os [registros brutos](benchmarks/results/raw.csv) e os [resultados agregados](benchmarks/results/summary.csv).
 
-### Results at the 5,000-key target
+### Resultados para o tamanho-alvo de 5.000 chaves
 
-Each cell gives **median nanoseconds per attempt / median final height in nodes**.
+Cada célula apresenta a **mediana de nanossegundos por tentativa / mediana da altura final em nós**.
 
-| Scenario | BST | AVL | Red-black |
+> Os valores da tabela mantêm a formatação numérica da versão em inglês: ponto como separador decimal e vírgula como separador de milhares, facilitando a comparação direta entre as duas versões.
+
+| Cenário | BST | AVL | Rubro-negra |
 |---|---:|---:|---:|
-| E01 · Increasing insertion | 9,048.757 / 5,000 | 116.184 / 13 | 132.082 / 22 |
-| E02 · Decreasing insertion | 8,954.930 / 5,000 | 101.246 / 13 | 115.724 / 22 |
-| E03 · Shuffled insertion | 99.008 / 28 | 122.985 / 15 | 112.326 / 15 |
-| E04 · Successful and unsuccessful searches | 40.205 / 28 | 36.555 / 15 | 37.167 / 15 |
-| E05 · Removal of present keys | 77.410 / 0 | 104.867 / 0 | 95.148 / 0 |
-| E06 · Mixed operations | 86.394 / 33 | 77.150 / 15 | 69.056 / 16 |
-| E07 · Accumulated insertion | 84.964 / 28 | 125.484 / 15 | 121.510 / 15 |
+| E01 · Inserção em ordem crescente | 9,048.757 / 5,000 | 116.184 / 13 | 132.082 / 22 |
+| E02 · Inserção em ordem decrescente | 8,954.930 / 5,000 | 101.246 / 13 | 115.724 / 22 |
+| E03 · Inserção em ordem embaralhada | 99.008 / 28 | 122.985 / 15 | 112.326 / 15 |
+| E04 · Buscas bem-sucedidas e malsucedidas | 40.205 / 28 | 36.555 / 15 | 37.167 / 15 |
+| E05 · Remoção de chaves presentes | 77.410 / 0 | 104.867 / 0 | 95.148 / 0 |
+| E06 · Operações mistas | 86.394 / 33 | 77.150 / 15 | 69.056 / 16 |
+| E07 · Inserção acumulada | 84.964 / 28 | 125.484 / 15 | 121.510 / 15 |
 
-E05 removes every key and ends with empty trees. E07 measures the final batch of 4,000 insertions into trees already holding 1,000 keys. Increasing input produced a BST of height 5,000, while the shuffled input produced a median height of 28 and a lower median insertion time than the balanced trees for that workload.
+O cenário E05 remove todas as chaves e termina com árvores vazias. O cenário E07 mede o lote final de 4.000 inserções em árvores que já contêm 1.000 chaves. A entrada em ordem crescente produziu uma BST de altura 5.000. A entrada embaralhada produziu uma altura mediana de 28 e um tempo mediano de inserção menor que o das árvores balanceadas nessa carga de trabalho.
 
-![Final height after increasing insertions at 100, 1,000, and 5,000 keys, on a logarithmic vertical axis](benchmarks/figures/ascending-height.svg)
+![Altura final após inserções em ordem crescente com 100, 1.000 e 5.000 chaves, em escala logarítmica no eixo vertical](benchmarks/figures/ascending-height.svg)
 
-![Median nanoseconds per insertion attempt for increasing keys at the same sizes, on a logarithmic vertical axis](benchmarks/figures/ascending-time.svg)
+![Mediana de nanossegundos por tentativa de inserção de chaves em ordem crescente nos mesmos tamanhos, em escala logarítmica no eixo vertical](benchmarks/figures/ascending-time.svg)
 
-### Reproduce and verify
+### Reprodução e verificação
 
 ```sh
 make benchmark
@@ -120,8 +124,8 @@ python3 benchmarks/summarize.py --check benchmarks/results/raw.csv benchmarks/re
 python3 benchmarks/plot_results.py
 ```
 
-The check commands preserve the official CSV files. The plotting script regenerates only the SVGs. `make benchmark-results` runs a new official-sized campaign and replaces both result CSVs after validation.
+Os comandos de verificação preservam os CSVs oficiais. O script de geração de gráficos recria apenas os SVGs. `make benchmark-results` executa uma nova campanha com o mesmo porte da oficial e substitui os dois CSVs de resultados após a validação.
 
-## Limitations and next steps
+## Limitações e próximos passos
 
-The measurements describe this hardware, WSL environment, workloads, and session. Allocator behavior, caching, scheduling, and batch size affect timing. Small differences between medians warrant further measurement before drawing conclusions. The BST still has linear worst-case height, and its recursive traversal uses stack space proportional to that height. Useful extensions for an educational follow-up include an iterative BST traversal and repeating the benchmark on native Linux with additional workload distributions.
+As medições descrevem o hardware, o ambiente WSL, as cargas de trabalho e a sessão usados no experimento. O comportamento do alocador, o cache, o escalonamento e o tamanho dos lotes afetam os tempos medidos. Pequenas diferenças entre medianas exigem mais medições antes de se tirarem conclusões. A BST continua a ter altura linear no pior caso, e seu percurso recursivo usa espaço de pilha proporcional a essa altura. Possíveis extensões para a continuidade do trabalho educacional incluem um percurso iterativo da BST e a repetição do benchmark em Linux nativo com outras distribuições de cargas de trabalho.
